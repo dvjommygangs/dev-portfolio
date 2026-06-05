@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full-Stack Developer | Kenya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.6; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #1e293b; }
+        .logo { font-weight: 800; font-size: 1.2rem; color: #38bdf8; }
+        .nav-links { display: flex; gap: 24px; }
+        .nav-links a { color: #94a3b8; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: #38bdf8; }
+
+        .hero { padding: 80px 0 60px; display: flex; align-items: center; gap: 60px; }
+        .hero-text { flex: 1; }
+        .hero-badge { display: inline-block; background: #1e293b; color: #38bdf8; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 16px; }
+        .hero h1 { font-size: 2.8rem; font-weight: 800; line-height: 1.2; margin-bottom: 16px; }
+        .hero h1 span { color: #38bdf8; }
+        .hero p { color: #94a3b8; font-size: 1.05rem; max-width: 500px; margin-bottom: 28px; }
+        .hero-cta { display: flex; gap: 12px; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; text-decoration: none; transition: all 0.2s; }
+        .btn-primary { background: #38bdf8; color: #0f172a; }
+        .btn-primary:hover { background: #7dd3fc; }
+        .btn-outline { border: 1.5px solid #334155; color: #e2e8f0; }
+        .btn-outline:hover { border-color: #38bdf8; color: #38bdf8; }
+        .hero-stats { display: flex; gap: 40px; margin-top: 30px; padding-top: 24px; border-top: 1px solid #1e293b; }
+        .hero-stats span { display: block; }
+        .hero-stats .num { font-size: 1.3rem; font-weight: 700; color: #e2e8f0; }
+        .hero-stats .label { font-size: 0.8rem; color: #64748b; }
+        .hero-code { flex: 1; background: #1e293b; border-radius: 12px; padding: 24px; font-family: 'Courier New', monospace; font-size: 0.85rem; }
+        .hero-code .comment { color: #64748b; }
+        .hero-code .keyword { color: #c084fc; }
+        .hero-code .string { color: #4ade80; }
+        .hero-code .func { color: #38bdf8; }
+
+        .section { padding: 60px 0; }
+        .section h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 32px; }
+        .section h2 span { color: #38bdf8; }
+
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+        .service-card { background: #1e293b; padding: 28px; border-radius: 12px; border: 1px solid #334155; transition: border-color 0.2s; }
+        .service-card:hover { border-color: #38bdf8; }
+        .service-card .icon { font-size: 1.8rem; margin-bottom: 12px; }
+        .service-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+        .service-card p { font-size: 0.9rem; color: #94a3b8; }
+
+        .skills { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+        .skill-tag { background: #1e293b; color: #38bdf8; padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 500; border: 1px solid #334155; }
+
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .project-card { background: #1e293b; border-radius: 12px; overflow: hidden; border: 1px solid #334155; }
+        .project-card .preview { height: 160px; background: linear-gradient(135deg, #1e293b, #334155); display: flex; align-items: center; justify-content: center; color: #64748b; font-size: 2rem; }
+        .project-card .info { padding: 20px; }
+        .project-card .info h3 { font-size: 1.05rem; margin-bottom: 6px; }
+        .project-card .info p { font-size: 0.85rem; color: #94a3b8; margin-bottom: 12px; }
+        .project-card .info .tech { display: flex; gap: 6px; flex-wrap: wrap; }
+        .project-card .info .tech span { background: #0f172a; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; color: #64748b; }
+
+        .upwork-package { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid #334155; border-radius: 12px; padding: 32px; margin-top: 20px; }
+        .upwork-package h3 { font-size: 1.3rem; margin-bottom: 16px; }
+        .upwork-package h3 i { color: #38bdf8; }
+        .upwork-package ul { list-style: none; }
+        .upwork-package ul li { padding: 8px 0; font-size: 0.95rem; color: #94a3b8; }
+        .upwork-package ul li::before { content: "> "; color: #38bdf8; font-weight: bold; }
+
+        .contact-section { background: #1e293b; border-radius: 12px; padding: 40px; text-align: center; border: 1px solid #334155; margin-top: 20px; }
+        .contact-section h2 { margin-bottom: 8px; }
+        .contact-section p { color: #94a3b8; margin-bottom: 24px; }
+        .contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .contact-links a { padding: 10px 20px; border-radius: 8px; background: #0f172a; color: #e2e8f0; text-decoration: none; font-size: 0.9rem; font-weight: 500; border: 1px solid #334155; transition: all 0.2s; }
+        .contact-links a:hover { border-color: #38bdf8; color: #38bdf8; }
+
+        footer { text-align: center; padding: 40px 0; color: #475569; font-size: 0.85rem; border-top: 1px solid #1e293b; }
+
+        @media (max-width: 700px) {
+            .hero { flex-direction: column; padding: 40px 0; }
+            .hero h1 { font-size: 2rem; }
+            .hero-code { display: none; }
+            .hero-stats { gap: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="container">
+        <div class="logo">&lt;dev&gt;</div>
+        <div class="nav-links">
+            <a href="#services">Services</a>
+            <a href="#projects">Work</a>
+            <a href="#upwork">Upwork</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <div class="hero-text">
+                <div class="hero-badge">Based in Kenya · Available Worldwide</div>
+                <h1>I build web apps &<br>automations that earn<br><span>in USD</span></h1>
+                <p>Full-stack developer helping startups and agencies ship fast. Python, React, APIs, and automation. You focus on the business — I handle the code.</p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn btn-primary">Hire Me <span>&rarr;</span></a>
+                    <a href="#projects" class="btn btn-outline">See My Work</a>
+                </div>
+                <div class="hero-stats">
+                    <div><span class="num">20+</span><span class="label">Projects Delivered</span></div>
+                    <div><span class="num">$0</span><span class="label">Upwork Fees Saved (Direct)</span></div>
+                    <div><span class="num">100%</span><span class="label">Client Satisfaction</span></div>
+                </div>
+            </div>
+            <div class="hero-code">
+                <span class="comment"># Let's build something</span><br>
+                <span class="keyword">def</span> <span class="func">build_product</span>(idea):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;plan = create_roadmap(idea)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;sprint = execute(plan)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> ship(sprint)<br><br>
+                <span class="comment"># Results in USD revenue</span><br>
+                revenue = build_product(<span class="string">"your_idea"</span>)<br>
+                <span class="comment"># 🚀 Ready when you are</span>
+            </div>
+        </div>
+
+        <div id="services" class="section">
+            <h2><span>/</span> Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="icon">&#9670;</div>
+                    <h3>Web Applications</h3>
+                    <p>Full-stack web apps with Python (Flask/FastAPI/Django) + modern frontends. SaaS, dashboards, CRUD apps.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">&#9670;</div>
+                    <h3>API Development</h3>
+                    <p>RESTful and GraphQL APIs. Stripe integration, payment gateways, third-party API wrappers.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">&#9670;</div>
+                    <h3>Automation & Scripts</h3>
+                    <p>Web scraping, data pipelines, ETL jobs, report automation. Save hours of manual work.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">&#9670;</div>
+                    <h3>MVP Development</h3>
+                    <p>Rapid prototyping and MVP building. From idea to working product in weeks, not months.</p>
+                </div>
+            </div>
+            <div class="skills">
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">Flask</span>
+                <span class="skill-tag">FastAPI</span>
+                <span class="skill-tag">Django</span>
+                <span class="skill-tag">React</span>
+                <span class="skill-tag">PostgreSQL</span>
+                <span class="skill-tag">SQLite</span>
+                <span class="skill-tag">Stripe</span>
+                <span class="skill-tag">REST APIs</span>
+                <span class="skill-tag">Web Scraping</span>
+                <span class="skill-tag">Git</span>
+                <span class="skill-tag">Docker</span>
+                <span class="skill-tag">Linux</span>
+                <span class="skill-tag">Railway</span>
+                <span class="skill-tag">Render</span>
+                <span class="skill-tag">AWS</span>
+            </div>
+        </div>
+
+        <div id="projects" class="section">
+            <h2><span>/</span> Recent Work</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="preview">InvoiceFlow</div>
+                    <div class="info">
+                        <h3>InvoiceFlow</h3>
+                        <p>Invoicing SaaS for freelancers. Create, send, and track USD invoices. Stripe subscriptions, PDF export.</p>
+                        <div class="tech"><span>Python</span><span>Flask</span><span>Stripe</span><span>SQLite</span></div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="preview">FormBee</div>
+                    <div class="info">
+                        <h3>FormBee</h3>
+                        <p>Form-to-email API service. Collect form submissions and get them emailed. Built with FastAPI + SendGrid.</p>
+                        <div class="tech"><span>FastAPI</span><span>SendGrid</span><span>Redis</span></div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="preview">PriceTrack</div>
+                    <div class="info">
+                        <h3>PriceTrack</h3>
+                        <p>E-commerce price monitoring tool. Track product prices, get alerts on drops. Web scraping + Telegram bot.</p>
+                        <div class="tech"><span>Python</span><span>Scrapy</span><span>SQLite</span><span>Telegram API</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="upwork" class="section">
+            <h2><span>/</span> Upwork Package</h2>
+            <div class="upwork-package">
+                <h3><i>&#9654;</i> What I offer on Upwork</h3>
+                <ul>
+                    <li>Fixed-price projects &mdash; you know the cost upfront</li>
+                    <li>Weekly progress reports with screenshots</li>
+                    <li>Unlimited revisions during project scope</li>
+                    <li>24-48 hour response time (Nairobi timezone works with US hours)</li>
+                    <li>Clean, documented code you own 100%</li>
+                    <li>Post-delivery support: 30 days free bug fixes</li>
+                </ul>
+                <div style="margin-top:20px">
+                    <a href="#contact" class="btn btn-primary">Message me on Upwork</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="contact" class="section">
+            <h2><span>/</span> Let's Work Together</h2>
+            <div class="contact-section">
+                <p>I'm available for freelance projects, contract work, and long-term partnerships.<br>Payment in USD via Upwork, PayPal, or direct wire.</p>
+                <div class="contact-links">
+                    <a href="mailto:your.email@gmail.com">&#9993; Email</a>
+                    <a href="#">&#9758; Upwork Profile</a>
+                    <a href="https://wa.me/2547XXXXXXXX">&#9742; WhatsApp</a>
+                    <a href="#">&#9681; GitHub</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            &copy; 2026 Kenyan Dev · Built in Nairobi, earning in USD
+        </div>
+    </footer>
+</body>
+</html>
